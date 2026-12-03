@@ -30,6 +30,7 @@ import {
   FileAuditCard,
   type ManagedImageItem,
 } from "@/components/FileAuditCard";
+import { KlyraLogo } from "@/components/KlyraLogo";
 
 function buildCleanFileName(
   originalName: string,
@@ -53,7 +54,7 @@ function triggerBlobDownload(blob: Blob, filename: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function MetaWipeApp() {
+export function KlyraApp() {
   const [locale, setLocale] = useState<Locale>("id");
   const [items, setItems] = useState<ManagedImageItem[]>([]);
   const [scrubMode, setScrubMode] = useState<ScrubMode>("lossless");
@@ -72,7 +73,7 @@ export function MetaWipeApp() {
   // Restore saved locale preference cleanly on client
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("metawipe-locale");
+      const saved = window.localStorage.getItem("klyra-locale");
       if (saved === "en" || saved === "id") {
         setLocale(saved);
         document.documentElement.lang = saved;
@@ -86,7 +87,7 @@ export function MetaWipeApp() {
     setLocale(nextLocale);
     setStatusError(null);
     try {
-      window.localStorage.setItem("metawipe-locale", nextLocale);
+      window.localStorage.setItem("klyra-locale", nextLocale);
       document.documentElement.lang = nextLocale;
     } catch {
       // Ignore storage access errors
@@ -331,7 +332,7 @@ export function MetaWipeApp() {
 
       const zipBlob = await zip.generateAsync({ type: "blob" });
       const zipFilename =
-        locale === "id" ? "metawipe_foto_bersih.zip" : "metawipe_clean_photos.zip";
+        locale === "id" ? "klyra_foto_bersih.zip" : "klyra_clean_photos.zip";
       triggerBlobDownload(zipBlob, zipFilename);
     } catch (err) {
       setStatusError(
@@ -405,29 +406,10 @@ export function MetaWipeApp() {
       {/* 1. Navbar Minimalis & Responsif Mobile-First */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-2 shrink-0 group">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B192C] text-white transition group-hover:bg-[#1D63DC]">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                className="h-5 w-5"
-              >
-                <path
-                  d="M4 6.5L12 3L20 6.5V12.5C20 17.2 16.6 20.6 12 22C7.4 20.6 4 17.2 4 12.5V6.5Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M8.5 12H15.5M12 8.5V15.5"
-                  stroke="#60A5FA"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </span>
+          <a href="#" className="flex items-center gap-2.5 shrink-0 group">
+            <KlyraLogo className="h-9 w-9 shrink-0 shadow-xs transition group-hover:scale-105" />
             <span className="text-sm sm:text-base font-extrabold tracking-tight uppercase text-[#0F172A]">
-              METAWIPE
+              KLYRA
             </span>
           </a>
 
@@ -497,7 +479,7 @@ export function MetaWipeApp() {
           className="pointer-events-none select-none absolute inset-x-0 top-10 sm:top-6 flex justify-center overflow-hidden"
         >
           <span className="text-[3.5rem] sm:text-[6rem] lg:text-[10rem] font-black tracking-tighter uppercase leading-none text-blue-900/[0.06] whitespace-nowrap">
-            METAWIPE
+            KLYRA
           </span>
         </div>
 
@@ -876,7 +858,7 @@ export function MetaWipeApp() {
 
             <div className="flex flex-wrap items-center gap-4 text-xs font-mono shrink-0">
               <a
-                href="https://github.com/metawipe/metawipe"
+                href="https://github.com/klyra-wipe/klyra"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-300 transition hover:text-white"
@@ -896,7 +878,7 @@ export function MetaWipeApp() {
           </div>
 
           <div className="mt-8 border-t border-slate-800 pt-5 flex items-center justify-between text-xs text-slate-400">
-            <span className="font-bold text-white">METAWIPE</span>
+            <span className="font-bold text-white">KLYRA</span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               {t.footer.tagline}

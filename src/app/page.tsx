@@ -1,7 +1,7 @@
 import { connection } from "next/server";
-import { MetaWipeApp } from "@/components/MetaWipeApp";
+import { KlyraApp } from "@/components/KlyraApp";
 
 export default async function Home() {
   await connection();
-  return <MetaWipeApp />;
+  return <KlyraApp />;
 }

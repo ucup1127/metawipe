@@ -211,7 +211,7 @@ export function buildSampleExifApp1Segment(): Uint8Array {
 
 export function buildSampleCommentSegment(): Uint8Array {
   const commentBytes = ASCII_ENCODER.encode(
-    "Confidential: Client site survey #42 | DeviceToken=MW-99182-JKT"
+    "Confidential: Client site survey #42 | DeviceToken=KLYRA-99182-JKT"
   );
   const segmentLength = 2 + commentBytes.length;
   const comSegment = new Uint8Array(2 + segmentLength);
@@ -339,7 +339,7 @@ function renderSampleCanvasJpeg(): Promise<ArrayBuffer> {
 
   ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
   ctx.font = "600 18px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("METAWIPE // SYNTHETIC SAMPLE PHOTO", 48, 64);
+  ctx.fillText("KLYRA // SYNTHETIC SAMPLE PHOTO", 48, 64);
 
   ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
   ctx.font = "14px ui-monospace, SFMono-Regular, Menlo, monospace";

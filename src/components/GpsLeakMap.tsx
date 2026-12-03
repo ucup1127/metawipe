@@ -55,7 +55,7 @@ export default function GpsLeakMap({ gps, fileName, locale }: GpsLeakMapProps) {
     markerIconEl.appendChild(innerDot);
 
     const pulseIcon = L.divIcon({
-      className: "metawipe-gps-marker",
+      className: "klyra-gps-marker",
       html: markerIconEl,
       iconSize: [26, 26],
       iconAnchor: [13, 13],

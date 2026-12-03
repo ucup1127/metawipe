@@ -14,10 +14,33 @@ const jetBrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const siteDescription =
+  "Periksa dan hapus lokasi GPS, jenis kamera, serta waktu pengambilan foto langsung di perangkat Anda tanpa mengurangi kualitas gambar.";
+
 export const metadata: Metadata = {
-  title: "MetaWipe — Hapus Data Lokasi GPS & Info Tersembunyi dari Foto",
-  description:
-    "Periksa dan hapus lokasi GPS, jenis kamera, serta waktu pengambilan foto langsung di perangkat Anda tanpa mengurangi kualitas gambar.",
+  metadataBase: new URL("https://klyra-wipe.vercel.app"),
+  title: "Klyra — Hapus Data Lokasi GPS & Info Tersembunyi dari Foto",
+  description: siteDescription,
+  openGraph: {
+    title: "Klyra — Hapus Data Lokasi GPS & Info Tersembunyi dari Foto",
+    description: siteDescription,
+    url: "https://klyra-wipe.vercel.app",
+    siteName: "Klyra",
+    type: "website",
+    images: [
+      {
+        url: "/logo.svg",
+        width: 64,
+        height: 64,
+        alt: "Klyra Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Klyra — Hapus Data Lokasi GPS & Info Tersembunyi dari Foto",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
